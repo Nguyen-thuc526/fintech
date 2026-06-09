@@ -1,0 +1,14 @@
+{
+   "appName": "Finance Tracker",
+   "adminPanel": "Admin Panel",
+   "dashboard": "Dashboard",
+   "transactions": "Transactions",
+   "categories": "Categories",
+   "accounts": "Accounts",
+   "budgets": "Budgets",
+   "settings": "Settings",
+   "showcase": "Showcase",
+   "users": "Users",
+   "collapse": "Collapse sidebar",
+   "expand": "Expand sidebar"
+}

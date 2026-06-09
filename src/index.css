@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ================================================================
+   PRIMITIVE COLORS — thang màu cố định, không đổi theo theme
+   Mỗi token tự động sinh utility: bg-blue-500, text-red-600, ...
+================================================================ */
+@theme {
+   /* BLUE */
+   --color-blue-50: #eff6ff;
+   --color-blue-100: #dbeafe;
+   --color-blue-200: #bfdbfe;
+   --color-blue-300: #93c5fd;
+   --color-blue-400: #60a5fa;
+   --color-blue-500: #3b82f6;
+   --color-blue-600: #2563eb;
+   --color-blue-700: #1d4ed8;
+   --color-blue-800: #1e40af;
+   --color-blue-900: #1e3a8a;
+   --color-blue-950: #172554;
+
+   /* GREEN */
+   --color-green-50: #f0fdf4;
+   --color-green-100: #dcfce7;
+   --color-green-200: #bbf7d0;
+   --color-green-300: #86efac;
+   --color-green-400: #4ade80;
+   --color-green-500: #22c55e;
+   --color-green-600: #16a34a;
+   --color-green-700: #15803d;
+   --color-green-800: #166534;
+   --color-green-900: #14532d;
+
+   /* RED */
+   --color-red-50: #fff1f2;
+   --color-red-100: #ffe4e6;
+   --color-red-200: #fecdd3;
+   --color-red-300: #fda4af;
+   --color-red-400: #fb7185;
+   --color-red-500: #ef4444;
+   --color-red-600: #dc2626;
+   --color-red-700: #b91c1c;
+   --color-red-800: #991b1b;
+   --color-red-900: #7f1d1d;
+
+   /* AMBER */
+   --color-amber-50: #fffbeb;
+   --color-amber-100: #fef3c7;
+   --color-amber-200: #fde68a;
+   --color-amber-300: #fcd34d;
+   --color-amber-400: #fbbf24;
+   --color-amber-500: #f59e0b;
+   --color-amber-600: #d97706;
+   --color-amber-700: #b45309;
+   --color-amber-800: #92400e;
+   --color-amber-900: #78350f;
+
+   /* VIOLET */
+   --color-violet-50: #f5f3ff;
+   --color-violet-100: #ede9fe;
+   --color-violet-200: #ddd6fe;
+   --color-violet-400: #a78bfa;
+   --color-violet-500: #8b5cf6;
+   --color-violet-600: #7c3aed;
+   --color-violet-700: #6d28d9;
+   --color-violet-900: #4c1d95;
+
+   /* SLATE */
+   --color-slate-50: #f8fafc;
+   --color-slate-100: #f1f5f9;
+   --color-slate-200: #e2e8f0;
+   --color-slate-300: #cbd5e1;
+   --color-slate-400: #94a3b8;
+   --color-slate-500: #64748b;
+   --color-slate-600: #475569;
+   --color-slate-700: #334155;
+   --color-slate-800: #1e293b;
+   --color-slate-900: #0f172a;
+   --color-slate-950: #020617;
+
+   /* ================================================================
+      SEMANTIC TOKENS — tự đổi theo light/dark (override trong .dark{})
+      Dùng các class này trong code: bg-canvas, text-fg, border-line ...
+      Không cần thêm dark: prefix ở component.
+   ================================================================ */
+
+   /* Backgrounds */
+   --color-canvas: var(--color-slate-50); /* trang (page bg) */
+   --color-surface: #ffffff; /* card, panel, sidebar */
+   --color-surface-alt: var(--color-slate-100); /* hover bg, muted area */
+
+   /* Text */
+   --color-fg: var(--color-slate-900); /* chữ chính */
+   --color-fg-muted: var(--color-slate-600); /* chữ phụ / secondary */
+   --color-fg-subtle: var(--color-slate-400); /* placeholder, icon mờ */
+
+   /* Borders */
+   --color-line: var(--color-slate-200); /* viền thông thường */
+   --color-line-strong: var(--color-slate-300); /* viền input, đậm hơn */
+
+   /* Typography */
+   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+   --font-mono: ui-monospace, "Cascadia Code", monospace;
+
+   /* Border radius */
+   --radius-xs: 0.25rem;
+   --radius-sm: 0.375rem;
+   --radius-md: 0.5rem;
+   --radius-lg: 0.75rem;
+   --radius-xl: 1rem;
+   --radius-full: 9999px;
+
+   /* Shadow */
+   --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08);
+   --shadow-dropdown: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.06);
+   --shadow-modal: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+}
+
+/* ================================================================
+   DARK MODE — override semantic tokens, primitive colors không đổi
+   Nhờ cơ chế CSS variable, mọi utility dùng token tự thay đổi.
+================================================================ */
+.dark {
+   --color-canvas: var(--color-slate-950);
+   --color-surface: var(--color-slate-900);
+   --color-surface-alt: var(--color-slate-800);
+
+   --color-fg: var(--color-slate-100);
+   --color-fg-muted: var(--color-slate-400);
+   --color-fg-subtle: var(--color-slate-600);
+
+   --color-line: var(--color-slate-800);
+   --color-line-strong: var(--color-slate-600);
+}
+
+/* ================================================================
+   BASE — global styles
+================================================================ */
+@layer base {
+   body {
+      font-family: var(--font-sans);
+      background-color: var(--color-canvas);
+      color: var(--color-fg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+   }
+}

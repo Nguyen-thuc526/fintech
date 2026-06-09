@@ -1,0 +1,12 @@
+{
+   "notFound": "Không tìm thấy trang",
+   "notFoundDesc": "Trang bạn đang tìm kiếm không tồn tại.",
+   "forbidden": "Từ chối truy cập",
+   "forbiddenDesc": "Bạn không có quyền truy cập trang này.",
+   "error403": "Lỗi 403",
+   "generic": "Đã xảy ra lỗi",
+   "genericDesc": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại.",
+   "goHome": "Về trang chủ",
+   "goDashboard": "Về trang tổng quan",
+   "tryAgain": "Thử lại"
+}

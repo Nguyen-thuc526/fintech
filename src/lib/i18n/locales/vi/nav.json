@@ -1,0 +1,14 @@
+{
+   "appName": "Finance Tracker",
+   "adminPanel": "Trang quản trị",
+   "dashboard": "Tổng quan",
+   "transactions": "Giao dịch",
+   "categories": "Danh mục",
+   "accounts": "Tài khoản",
+   "budgets": "Ngân sách",
+   "settings": "Cài đặt",
+   "showcase": "Showcase",
+   "users": "Người dùng",
+   "collapse": "Thu gọn menu",
+   "expand": "Mở rộng menu"
+}

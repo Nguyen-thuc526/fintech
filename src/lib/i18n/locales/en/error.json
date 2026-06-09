@@ -1,0 +1,12 @@
+{
+   "notFound": "Page not found",
+   "notFoundDesc": "The page you're looking for doesn't exist.",
+   "forbidden": "Access denied",
+   "forbiddenDesc": "You don't have permission to access this page.",
+   "error403": "Error 403",
+   "generic": "Something went wrong",
+   "genericDesc": "An unexpected error occurred. Please try again.",
+   "goHome": "Go home",
+   "goDashboard": "Go to dashboard",
+   "tryAgain": "Try again"
+}
